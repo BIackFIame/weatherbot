@@ -1,124 +1,51 @@
 # Weather Notification Bot
 
-**Weather Notification Bot** is a Telegram bot that sends daily weather forecasts to users at specified times for their chosen cities. Stay updated effortlessly with personalized weather alerts.
+A Russian-language Telegram bot for daily weather updates. Send a city name for a one-off forecast or schedule several notifications. Each forecast covers the next eight three-hour intervals from OpenWeather.
 
-## Features
+## Start with Docker Compose
 
-- **Set Multiple Notifications:** Schedule weather updates for different cities and times.
-- **Manage Notifications:** Add, list, edit, and delete your weather alerts.
-- **User-Friendly Interface:** Interactive keyboard for easy command selection.
-- **Automated Updates:** Sends forecasts automatically using APScheduler.
+Get a Telegram token from [@BotFather](https://t.me/BotFather) and an [OpenWeather API key](https://openweathermap.org/forecast5) with access to the 5 day / 3 hour forecast.
 
-## Installation
+```sh
+git clone https://github.com/BIackFIame/weatherbot.git
+cd weatherbot
+cp .env.example .env
+```
 
-### Prerequisites
+Set `TELEGRAM_TOKEN` and `WEATHER_API_KEY` in `.env`. Compose supplies the PostgreSQL connection string and stores notifications in the `db_data` volume.
 
-- **Python 3.9+**
-- **PostgreSQL**
-- **Docker (Optional for containerized setup)**
+```sh
+docker compose up -d --build
+docker compose logs -f bot
+```
 
-### Steps
+## Try it in Telegram
 
-1. **Clone the Repository**
+Send `/start`, then `Москва`. You should see temperatures in °C and weather descriptions in Russian. Send `/set 09:30, Москва` and check `/list` for the new entry.
 
-   ```bash
-   git clone https://github.com/yourusername/weather-notification-bot.git
-   cd weather-notification-bot
-   ```
+**Notification times use Moscow time (UTC+3).** The timestamps in forecast rows come from OpenWeather in UTC. The bot caches weather responses for ten minutes.
 
-2. **Configure Environment Variables**
+| Command | Action |
+| --- | --- |
+| `/help` | Show instructions |
+| `/set 09:30, Минск` | Schedule a daily notification |
+| `/list` | Show saved notifications |
+| `/edit` | Choose an entry and update its time or city |
+| `/delete` | Choose one entry to remove |
+| `/clear` | Remove all your notifications |
+| `/forecast` | Select a city for a forecast |
 
-   Create a `.env` file in the root directory:
+## Local development
 
-   ```env
-   BOT_TOKEN=your_telegram_bot_token
-   DATABASE_URL=postgresql://user:password@localhost:5432/weather_bot_db
-   TIMEZONE=Europe/Moscow
-   ```
+Use Python 3.11 in a virtual environment. The [input parsing tests](test_handlers.py) run without API keys or a database.
 
-3. **Set Up the Database**
+```sh
+python -m pip install -r requirements.txt
+python -m unittest -v
+```
 
-   ```bash
-   psql -U postgres
-   ```
-
-   In the PostgreSQL prompt:
-
-   ```sql
-   CREATE DATABASE weather_bot_db;
-   CREATE USER user WITH PASSWORD 'password';
-   GRANT ALL PRIVILEGES ON DATABASE weather_bot_db TO user;
-   \q
-   ```
-
-4. **Install Dependencies**
-
-   ```bash
-   python3 -m venv venv
-   source venv/bin/activate
-   pip install -r requirements.txt
-   ```
-
-5. **Run the Bot**
-
-   ```bash
-   python bot.py
-   ```
-
-   *Alternatively, using Docker:*
-
-   ```bash
-   docker-compose up -d
-   ```
-
-## Usage
-
-### Available Commands
-
-- `/start` : Start the bot and view the command menu.
-- `/set` : Set a new weather notification (`/set HH:MM, City`).
-- `/list` : List all your current notifications.
-- `/edit` : Edit an existing notification.
-- `/delete` : Delete a specific notification.
-- `/clear` : Remove all your weather notifications.
-
-**Example:**
-
-1. **Set a Notification**
-
-   ```
-   /set 09:30, Москва
-   ```
-
-   *Bot Response:*
-
-   ```
-   Новое уведомление добавлено: прогноз погоды для города Москва каждый день в 09:30 по московскому времени.
-   ```
-
-2. **List Notifications**
-
-   ```
-   /list
-   ```
-
-   *Bot Response:*
-
-   ```
-   Ваши текущие уведомления о погоде:
-   **ID 1**: 09:30 - Москва
-   ```
-
-
+To run the bot locally, add `DATABASE_URL` for a running PostgreSQL instance to `.env` and run `python bot.py`. The process creates its tables at startup.
 
 ## License
 
-This project is licensed under a [Custom License](LICENSE).
-
-© 2024 [BIackFIame]
-
-### Contact
-
-For any inquiries or to request permission for commercial use, please contact:
-
-- **Email:** help.of.project.s@gmail.com
+[Custom non-commercial license](LICENSE) © 2024 BIackFIame. For commercial use, contact help.of.project.s@gmail.com.

@@ -11,7 +11,7 @@ class Database:
         self.pool: asyncpg.pool.Pool = None
 
     async def connect(self):
-        logger.info(f"Подключение к базе данных по адресу: {settings.DATABASE_URL}")
+        logger.info("Подключение к PostgreSQL")
         self.pool = await asyncpg.create_pool(dsn=settings.DATABASE_URL)
         logger.info("Пул соединений с базой данных создан.")
         await self.create_tables()
