@@ -94,7 +94,8 @@ async def main():
         logger.info("Запуск бота")
         await dp.start_polling(bot)
     finally:
-        await bot.close()
+        scheduler.shutdown(wait=False)
+        await bot.session.close()
         await db.close()
 
 if __name__ == "__main__":

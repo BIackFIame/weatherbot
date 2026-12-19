@@ -29,5 +29,5 @@ async def get_weather(city_name: str, hours: int = 24) -> Optional[dict]:
                 data = await response.json()
                 return data
     except Exception as e:
-        logger.error(f"Ошибка при получении прогноза погоды для города {city_name}: {e}")
+        logger.error(f"Ошибка при получении прогноза погоды для города {city_name}: {type(e).__name__}")
         return None

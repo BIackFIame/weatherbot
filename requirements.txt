@@ -1,10 +1,10 @@
 aiogram==3.0.0b7
 asyncpg
 aiohttp
-apscheduler
+apscheduler>=3.11,<4
 python-dotenv
 aiolimiter
 tenacity
 aiocache
-pydantic
+pydantic>=1.10,<2
 pytz

@@ -19,3 +19,5 @@ docker-compose.override.yml
 # Игнорировать файлы IDE
 .vscode/
 .idea/
+
+.venv/
